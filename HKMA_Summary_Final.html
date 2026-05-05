@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hong Kong Monetary Authorities (HKMA) Case Summary</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            font-size: 28px;
+        }
+        h2 {
+            color: #34495e;
+            margin-top: 35px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            font-size: 22px;
+        }
+        h3 {
+            color: #555;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .alert-box {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 18px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+        .alert-box strong {
+            color: #856404;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 15px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 14px 10px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        .amount {
+            text-align: right;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .negative {
+            color: #e74c3c;
+        }
+        .positive {
+            color: #27ae60;
+        }
+        .total-row {
+            background-color: #ecf0f1;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .highlight-row {
+            background-color: #fff9e6;
+        }
+        .quarter-total {
+            background-color: #d4edda;
+            font-weight: bold;
+        }
+        .step-card {
+            background-color: #f8f9fa;
+            border-left: 5px solid #3498db;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .step-card h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+        .step-item {
+            background-color: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 4px;
+            border-left: 4px solid #95a5a6;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .step-item h4 {
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            font-size: 17px;
+        }
+        .step-item p {
+            margin: 8px 0;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .step-item .table-ref {
+            background-color: #e3f2fd;
+            padding: 8px 12px;
+            border-radius: 3px;
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1976d2;
+        }
+        .summary-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            min-width: 200px;
+            margin: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .stat-box h3 {
+            margin: 0;
+            color: white;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-box .amount-large {
+            font-size: 32px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+        .stat-box .description {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            color: #666;
+            font-size: 14px;
+        }
+        .doc-ref {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .indicator {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .ind-invalid {
+            background-color: #ffebee;
+            color: #c62828;
+        }
+        .ind-defer {
+            background-color: #fff3e0;
+            color: #e65100;
+        }
+        .ind-accrue {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        .ind-amortize {
+            background-color: #e3f2fd;
+            color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Hong Kong Monetary Authorities (HKMA) Case Summary</h1>
+        
+        <div class="alert-box">
+            <strong>⚠️ URGENT ACTION REQUIRED:</strong> Invalid revenue flows and system limitation issues requiring immediate deferral and correction actions.
+        </div>
+
+        <div class="summary-stats">
+            <div class="stat-box">
+                <h3>Total Contract Value</h3>
+                <div class="amount-large">$3.99M</div>
+                <div class="description">Full TCV</div>
+            </div>
+            <div class="stat-box">
+                <h3>FY25 ACV</h3>
+                <div class="amount-large">$0.02M</div>
+                <div class="description">FY25 portion</div>
+            </div>
+            <div class="stat-box">
+                <h3>FY26 ACV</h3>
+                <div class="amount-large">$1.93M</div>
+                <div class="description">Should be recognized in FY26</div>
+            </div>
+            <div class="stat-box">
+                <h3>FY27 ACV</h3>
+                <div class="amount-large">$2.04M</div>
+                <div class="description">Should defer to FY27</div>
+            </div>
+        </div>
+
+        <h2>📈 Monthly Revenue Data (1Q'26 to Apr'26) - <em>All amounts in HKD (Local Amount)</em></h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Document Reference</th>
+                    <th>Doc Type</th>
+                    <th>Entry Description</th>
+                    <th class="amount">Jan</th>
+                    <th class="amount">Feb</th>
+                    <th class="amount">Mar</th>
+                    <th class="amount" style="background-color: #2980b9;">1Q'26 Total</th>
+                    <th class="amount">Apr</th>
+                    <th class="amount" style="background-color: #2980b9;">2Q'26 Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>RV</strong></td>
+                    <td>Revenue Recognition <span class="indicator ind-invalid">Invalid</span></td>
+                    <td class="amount">0.13</td>
+                    <td class="amount">0.31</td>
+                    <td class="amount">0.29</td>
+                    <td class="amount positive quarter-total">0.73</td>
+                    <td class="amount">0.29</td>
+                    <td class="amount quarter-total">0.29</td>
+                </tr>
+                <tr class="highlight-row">
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Z2</strong></td>
+                    <td>Unbundling <span class="indicator ind-invalid">Invalid</span></td>
+                    <td class="amount">0.48</td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount positive quarter-total">0.48</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Y1</strong></td>
+                    <td>Deferral (Invalid Revenue) <span class="indicator ind-defer">Defer Invalid</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount negative">(1.21)</td>
+                    <td class="amount negative quarter-total">(1.21)</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>SA</strong></td>
+                    <td>Accrual (Total TCV) <span class="indicator ind-accrue">Accrue TCV</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount">3.99</td>
+                    <td class="amount positive quarter-total">3.99</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Y1</strong></td>
+                    <td>Deferral (FY27 ACV) <span class="indicator ind-defer">Defer FY27</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount negative">(2.04)</td>
+                    <td class="amount negative quarter-total">(2.04)</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Y4</strong></td>
+                    <td>Revenue Deferral (for periodization) - on >15k clip portion only <span class="indicator ind-defer">Defer Partial</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount negative">(0.84)</td>
+                    <td class="amount negative quarter-total">(0.84)</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Y2</strong></td>
+                    <td>Auto-reversal of PM deferral <span class="indicator ind-accrue">Auto-reverse</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                    <td class="amount">3.25</td>
+                    <td class="amount quarter-total">3.25</td>
+                </tr>
+                <tr>
+                    <td><strong>8905682608</strong></td>
+                    <td><strong>Y5</strong></td>
+                    <td>Revenue Recognition (via periodization) - 4 months catchup <span class="indicator ind-amortize">Correct Amortize</span></td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount">-</td>
+                    <td class="amount quarter-total">-</td>
+                    <td class="amount">0.28</td>
+                    <td class="amount quarter-total">0.28</td>
+                </tr>
+                <tr class="total-row">
+                    <td colspan="3"><strong>TOTAL</strong></td>
+                    <td class="amount">0.60</td>
+                    <td class="amount">0.31</td>
+                    <td class="amount">0.19</td>
+                    <td class="amount positive quarter-total">1.10</td>
+                    <td class="amount">3.82</td>
+                    <td class="amount positive quarter-total">3.82</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="doc-ref">
+            <strong>Document Reference:</strong> 8905682608 | 
+            <strong>Contract Values:</strong> FY25 ACV: $0.02M | FY26 ACV: $1.93M | FY27 ACV: $2.04M | TCV: $3.99M
+        </div>
+
+        <h2>📋 1Q'26 - What Happened (Step by Step)</h2>
+
+        <div class="step-card">
+            <h3>🔴 1Q'26 Timeline & Actions</h3>
+
+            <div class="step-item">
+                <h4>Step 1: Invalid Revenue Flow Identified</h4>
+                <p>Back in 1Q'26, there's an <strong>invalid revenue flows into ledger amounted at $1.21M</strong> (sum of DOC_TYPE <strong>RV: $0.73M</strong> and <strong>Z2: $0.48M</strong> in 1Q'26), mainly due to <strong>system limitation</strong> as full TCV($3.99M) runs amortization at 12 months, instead of the FY26 ACV($1.93M).</p>
+                <p><em>By right FY27 ACV should be amortized in future period but there's system limitation causing it failed to run, so basically we have to defer it quarterly (defer in CQ M3, set auto reversal in NQ M3, and defer again accordingly until end of 2026).</em></p>
+                <span class="table-ref">📊 See Table: RV ($0.73M) + Z2 ($0.48M) = $1.21M Invalid</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 2: 1st Deferral Completed (March)</h4>
+                <p><strong>1st deferral has been done in March</strong>, to park the wrong revenue of <strong>$1.21M</strong> into DI.</p>
+                <p><em>Note: This is actually $3.25M total deferral shown in Y1, which includes the $1.21M invalid revenue plus other amounts.</em></p>
+                <span class="table-ref">📊 See Table: Y1 ($3.25M) in 1Q'26 M3</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 3: Accrue Full TCV from DI</h4>
+                <p>We <strong>accrue the full TCV of $3.99M</strong> into ledger from DI using manual journal entry.</p>
+                <p><em>This brings the total contract value back into the ledger for proper processing.</em></p>
+                <span class="table-ref">📊 See Table: SA ($3.99M) in 1Q'26 M3</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 4: Defer FY27 Portion</h4>
+                <p>We <strong>defer the FY27 portion ($2.04M)</strong> into DI out of the TCV.</p>
+                <p><em><strong>Important Context:</strong> The reason why it's part of the accrual instead of leaving it in DI, is mainly because there's a <strong>huge portion of it doesn't meet the 15k clip</strong>, which will then causing us to recognize upfront revenue for FY27 portion which might trigger audit concern. That's why we agreed to perform <strong>deferral & reversal monthly until end of 2026</strong>.</em></p>
+                <span class="table-ref">📊 See Table: Y4 ($0.84M shown, but represents partial deferral process)</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 5: Partial Amortization Performed</h4>
+                <p>Accounting performed the amortization on the FY26 amount (partially at <strong>$0.84M - Y4</strong>) as the rest of the amount doesn't meet the product level clip (>$15K), which yield us <strong>upfront upsides of $1.1M</strong> (exactly what we see in total 1Q'26 ledger).</p>
+                <p><em>This partial recognition is what creates the upfront revenue benefit.</em></p>
+                <span class="table-ref">📊 See Table: Y4 ($0.84M) represents the portion that meets criteria; Total 1Q'26 = $1.1M</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 6: Missing Revenue Flows</h4>
+                <p>However, the amortization done in March, <strong>missing the 3 months revenue flows</strong> that we supposed to get.</p>
+                <p><em>This creates a catch-up situation that needs to be addressed in subsequent periods.</em></p>
+            </div>
+        </div>
+
+        <h2>📋 Apr'26 - Actions Required (Step by Step)</h2>
+
+        <div class="step-card">
+            <h3>🟢 Apr'26 (2Q'26 M1) Timeline & Actions</h3>
+
+            <div class="step-item">
+                <h4>Step 1: Starting Position</h4>
+                <p>We start with the actual of <strong>$3.8M</strong> in total, which includes:</p>
+                <ul>
+                    <li>Deferral of <strong>$3.2M</strong> in total done in March'26 has been <strong>auto-reversed to ledger</strong></li>
+                    <li>Invalid revenue still running under "<strong>RV</strong>" contributed <strong>$0.29M</strong> due to "revocation-cancellation of the invalid amortization"</li>
+                    <li>The "correct" amortization based on the <strong>$0.84M for 4 months catch up at $0.28M</strong></li>
+                </ul>
+                <span class="table-ref">📊 See Table: Y2 ($3.25M auto-reversal) + RV ($0.29M) + Y5 ($0.28M) = $3.82M Total</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 2: Finance Action - Defer Invalid Revenue YTD</h4>
+                <p><strong>Finance to defer</strong> only the invalid revenue under <strong>RV</strong> and <strong>Z2</strong> YTD amounted at <strong>$1.4M</strong>.</p>
+                <p>The <strong>FY27 portion of $2.04M will remain in ledger UNTIL June</strong> for quarterly deferral. The reason is we are trying to <strong>reduce manual posting</strong>. In June, we will post the deferral using doc type <strong>ST (quarterly auto-reversal M3-M3)</strong>, instead of Y1 (which we used in March is a month-to-month auto-reversal).</p>
+                <p><em>This approach streamlines the deferral process and reduces manual intervention.</em></p>
+                <span class="table-ref">📊 See Table: RV YTD ($0.73M + $0.29M = $1.02M) + Z2 ($0.48M) ≈ $1.4M to defer now</span>
+            </div>
+
+            <div class="step-item">
+                <h4>Step 3: Accounting Action - Revoke Invalid Entry</h4>
+                <p><strong>Accounting to revocate</strong> the invalid amortization entry.</p>
+                <p><em>This ensures the invalid entries are properly reversed and corrected.</em></p>
+            </div>
+        </div>
+
+        <h2>✅ Action Items Summary</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Period</th>
+                    <th style="width: 45%;">Action</th>
+                    <th style="width: 15%;">Responsible</th>
+                    <th style="width: 25%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1Q'26 M3</strong></td>
+                    <td>Defer $3.25M (includes $1.21M invalid RV+Z2) to DI</td>
+                    <td>Finance</td>
+                    <td>✅ Completed</td>
+                </tr>
+                <tr>
+                    <td><strong>1Q'26 M3</strong></td>
+                    <td>Accrue full TCV $3.99M from DI via manual journal</td>
+                    <td>Finance</td>
+                    <td>✅ Completed</td>
+                </tr>
+                <tr>
+                    <td><strong>1Q'26 M3</strong></td>
+                    <td>Defer FY27 portion (partial $0.84M shown in Y4)</td>
+                    <td>Finance</td>
+                    <td>✅ Completed</td>
+                </tr>
+                <tr class="highlight-row">
+                    <td><strong>2Q'26 M1 (Apr)</strong></td>
+                    <td>Defer invalid revenue RV + Z2 YTD $1.4M</td>
+                    <td>Finance</td>
+                    <td>⏳ <strong>Pending - URGENT</strong></td>
+                </tr>
+                <tr class="highlight-row">
+                    <td><strong>2Q'26 M2 (May)</strong></td>
+                    <td>Revocate invalid amortization entry</td>
+                    <td>Accounting</td>
+                    <td>⏳ <strong>Pending - URGENT</strong></td>
+                </tr>
+                <tr class="highlight-row">
+                    <td><strong>2Q'26 M3 (June) & Ongoing</strong></td>
+                    <td>Defer FY27 portion $2.04M using doc type ST (quarterly auto-reversal M3-M3)</td>
+                    <td>Finance</td>
+                    <td>⏳ <strong>Pending - Starting June</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="footer">
+            <p><strong>Document Generated:</strong> May 5, 2026</p>
+            <p><strong>Status:</strong> Requires Immediate Action in Apr'26</p>
+            <p><strong>Next Review:</strong> Quarterly (M3) until end of 2026</p>
+            <p><strong>Key Contacts:</strong> Finance (Deferrals) | Accounting (Revocations & Amortization)</p>
+        </div>
+    </div>
+</body>
+</html>
